@@ -27,6 +27,17 @@ pipeline {
 
     post {
         always {
+            echo 'Publishing Playwright HTML Report'
+
+            publishHTML([
+                allowMissing: false,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                reportName: 'Playwright HTML Report'
+            ])
+
             echo 'Playwright execution completed'
         }
     }
