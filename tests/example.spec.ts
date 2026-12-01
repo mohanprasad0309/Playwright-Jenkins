@@ -8,7 +8,7 @@ test('Verify Sauce Demo login page', async ({ page }) => {
     await expect(page).toHaveTitle('Swag Labs');
 
     await expect(
-        page.locator('[data-test="username"]')
+        page.locator('[data-test="userme"]')
     ).toBeVisible();
 
     await expect(

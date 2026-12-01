@@ -27,6 +27,15 @@ pipeline {
 
     post {
         always {
+
+            echo 'Archiving Playwright Test Artifacts'
+
+            archiveArtifacts(
+                artifacts: 'test-results/**/*',
+                allowEmptyArchive: true,
+                fingerprint: true
+            )
+
             echo 'Publishing Playwright HTML Report'
 
             publishHTML([
